@@ -1,0 +1,713 @@
+# Complaint category configuration (managed by the API and editable by hand).
+# See README -> 'Configuring categories' for the field reference.
+categories:
+- id: product_issue
+  name: Product Issue
+  description: The purchased product itself is faulty - not working properly, arrived damaged or broken, defective, poor build quality, missing
+    parts or performing badly (cooling, washing, heating, taste, size, fit).
+  team: Product Quality & Replacements
+  sla_hours: 72
+  keywords:
+  - product
+  - defective
+  - damaged
+  - broken
+  - faulty
+  - quality
+  - cracked
+  - leaking
+  - not working
+  - stopped working
+  - replacement
+  - warranty
+  - dent
+  - scratch
+  - प्रोडक्ट
+  - खराब
+  - टूटा
+  - टूटी
+  - खराबी
+  - क्वालिटी
+  - लीक
+  - प्रॉडक्ट
+  - तुटलेला
+  - तुटलेली
+  - तुटलेलं
+  - फुटलेला
+  - दर्जा
+  - बिघडला
+  - बिघडले
+  - kharab
+  - tuta
+  - tuti
+  - toota
+  - quality
+  - tutla
+  - tutleli
+  - bighadla
+  sub_issues:
+  - name: Product not working
+    examples:
+    - product is not working
+    - item stopped working after a few days
+    - प्रोडक्ट काम नहीं कर रहा
+    - प्रॉडक्ट काम करत नाही
+  - name: Damaged product received
+    examples:
+    - product arrived broken
+    - box was crushed and item damaged
+    - सामान टूटा हुआ आया
+    - वस्तू तुटलेली आली
+  - name: Defective / poor quality product
+    examples:
+    - product is defective
+    - very poor quality material
+    - क्वालिटी बहुत घटिया है
+    - दर्जा खूप वाईट आहे
+  - name: Poor product performance
+    examples:
+    - AC is not cooling properly
+    - washing machine does not clean clothes
+    - कूलर ठंडी हवा नहीं दे रहा
+    - फ्रिज नीट थंड करत नाही
+  - name: Missing parts / accessories
+    examples:
+    - remote missing from the box
+    - accessories not included
+    - बॉक्स में चार्जर नहीं था
+    - बॉक्समध्ये स्क्रू नव्हते
+  examples:
+  - The mixer grinder stopped working within a week of purchase.
+  - I received a damaged product, the glass top is cracked.
+  - The item is defective, it makes a loud noise when switched on.
+  - Very poor quality, the handle broke on the first use.
+  - The refrigerator is not cooling at all even after 24 hours.
+  - The AC cooling is very weak, room does not get cold.
+  - Washing machine is leaking water from the bottom.
+  - Box was fine but the product inside was broken.
+  - The shoes I ordered are of very cheap quality and torn already.
+  - Water purifier gives bad tasting water, filter seems faulty.
+  - The geyser does not heat water properly.
+  - I want a replacement, the product is faulty.
+  - remote and stand were missing from the TV box
+  - prodcut is damged and not wroking at all
+  - product kharab nikla, ek hafte me hi band ho gaya
+  - item toota hua aaya hai, replacement chahiye
+  - cooler thandi hawa nahi de raha, bilkul bekaar product
+  - प्रोडक्ट ठीक से काम नहीं कर रहा है।
+  - मुझे टूटा हुआ सामान मिला है।
+  - मिक्सर दो दिन में ही खराब हो गया।
+  - फ्रिज ठंडा नहीं कर रहा है।
+  - प्रोडक्ट की क्वालिटी बहुत घटिया है, पैसे बर्बाद हो गए।
+  - वॉशिंग मशीन से पानी लीक हो रहा है।
+  - प्रॉडक्ट नीट काम करत नाही.
+  - मला मिळालेली वस्तू तुटलेली होती.
+  - मिक्सर आठवड्याभरातच बिघडला.
+  - फ्रिज अजिबात थंड करत नाही.
+  - वस्तूचा दर्जा खूप वाईट आहे.
+  - product tutleli aali, replacement pahije
+  - washing machine madhun pani gal tay
+  - AC cooling barobar karat nahi
+- id: delivery_issue
+  name: Delivery Issue
+  description: Problems getting the order to the customer - order not delivered, delayed or late delivery, wrong item or wrong address delivered,
+    marked as delivered but not received, rude or absent delivery agent.
+  team: Logistics & Last-mile
+  sla_hours: 24
+  keywords:
+  - delivery
+  - delivered
+  - deliver
+  - shipment
+  - shipping
+  - courier
+  - parcel
+  - package
+  - tracking
+  - dispatch
+  - delayed
+  - late
+  - wrong item
+  - not received
+  - arrived
+  - order not received
+  - डिलीवर
+  - डिलीवरी
+  - डिलिव्हरी
+  - पार्सल
+  - कूरियर
+  - ऑर्डर
+  - नहीं आया
+  - नहीं पहुंचा
+  - आलं नाही
+  - आली नाही
+  - पोहोचलं
+  - उशिरा
+  - देरी
+  - गलत सामान
+  - चुकीचं
+  - delivery
+  - parcel
+  - nahi aaya
+  - nahi aya
+  - nahi pahucha
+  - aala nahi
+  - aali nahi
+  - ushira
+  - late
+  sub_issues:
+  - name: Order not delivered
+    examples:
+    - my order has not been delivered yet
+    - parcel never arrived
+    - मेरा ऑर्डर अभी तक नहीं आया
+    - ऑर्डर अजून आली नाही
+  - name: Delayed delivery
+    examples:
+    - delivery is late by a week
+    - expected date passed but no delivery
+    - डिलीवरी में बहुत देरी हो रही है
+    - डिलिव्हरी खूप उशिरा झाली
+  - name: Wrong item / incorrect delivery
+    examples:
+    - received a different product than ordered
+    - wrong colour delivered
+    - गलत सामान भेज दिया
+    - चुकीचं प्रॉडक्ट पाठवलं
+  - name: Marked delivered but not received
+    examples:
+    - status shows delivered but I never got it
+    - ऐप में डिलीवर दिखा रहा है पर मिला नहीं
+    - डिलिव्हर झालं दाखवतंय पण मिळालं नाही
+  - name: Delivery agent issue
+    examples:
+    - delivery boy was rude
+    - courier person asked for extra money
+    - डिलीवरी बॉय ने बदतमीजी की
+  examples:
+  - My order has not been delivered yet.
+  - It has been 10 days and the parcel still has not arrived.
+  - Delivery was promised on Monday but it is Friday now.
+  - The tracking has not updated for a week, where is my shipment?
+  - I received someone else's package instead of my order.
+  - You sent me a blue shirt but I ordered a black one.
+  - App shows delivered but I never received the parcel.
+  - The courier left the package with the wrong neighbour.
+  - Delivery agent was very rude and refused to come to the door.
+  - The order got delivered to a wrong address.
+  - Expected delivery date has passed, no update at all.
+  - wrong size delivered, I ordered XL got M
+  - delivry not done yet, order is late since 2 weeks
+  - mera parcel abhi tak nahi aaya
+  - order kab deliver hoga? 1 hafte se wait kar raha hu
+  - galat product bhej diya, maine kuch aur order kiya tha
+  - delivered dikha raha hai par mujhe mila hi nahi
+  - ऑर्डर किए हुए दस दिन हो गए, अभी तक नहीं पहुंचा।
+  - डिलीवरी बहुत देर से हुई।
+  - मुझे गलत सामान भेज दिया गया।
+  - ऐप में डिलीवर दिखा रहा है लेकिन पार्सल मिला नहीं।
+  - डिलीवरी बॉय ने बहुत बदतमीजी से बात की।
+  - माझी ऑर्डर अजून आली नाही.
+  - डिलिव्हरी खूप उशिरा झाली.
+  - मला चुकीचं प्रॉडक्ट पाठवलं.
+  - पार्सल चुकीच्या पत्त्यावर पोहोचवलं.
+  - डिलिव्हर झालं असं दाखवतंय पण मला पार्सल मिळालं नाही.
+  - majha parcel ajun aala nahi
+  - delivery khup late zali, 8 divas zale
+  - chukicha product delivered kela
+- id: installation_issue
+  name: Installation Issue
+  description: Problems with setting up / installing / demo of the product - installation pending or not scheduled, installation done badly or
+    failed, technician did not come, technician late, rude or asked for extra money.
+  team: Field Service - Installation
+  sla_hours: 48
+  keywords:
+  - installation
+  - install
+  - installed
+  - installer
+  - technician
+  - demo
+  - fitting
+  - setup
+  - mounting
+  - engineer visit
+  - wall mount
+  - इंस्टॉलेशन
+  - इंस्टॉल
+  - इन्स्टॉलेशन
+  - टेक्नीशियन
+  - टेक्निशियन
+  - मिस्त्री
+  - फिटिंग
+  - डेमो
+  - बसवलं
+  - बसवून
+  - installation
+  - install
+  - technician
+  - mistri
+  - fitting
+  - demo
+  - basavla
+  sub_issues:
+  - name: Installation pending
+    examples:
+    - installation not done yet
+    - no one came to install
+    - इंस्टॉलेशन अभी तक नहीं हुआ
+    - इंस्टॉलेशन अजून झालेलं नाही
+  - name: Installation failed / improper
+    examples:
+    - installation was done badly
+    - AC installed wrongly and leaking
+    - ठीक से इंस्टॉल नहीं किया
+    - नीट बसवलं नाही
+  - name: Technician no-show / delay
+    examples:
+    - technician did not turn up
+    - technician visit rescheduled again
+    - टेक्नीशियन नहीं आया
+    - टेक्निशियन आलाच नाही
+  - name: Technician behaviour / extra charges
+    examples:
+    - technician asked for extra money
+    - installer was rude
+    - मिस्त्री ने ज्यादा पैसे मांगे
+  examples:
+  - Installation has not been done even after 5 days of delivery.
+  - No technician has come for the installation of my AC.
+  - The technician did not turn up on the scheduled date.
+  - Installation was done improperly, the TV fell off the wall mount.
+  - The installer asked for extra money for pipes and fitting.
+  - My installation request keeps getting rescheduled.
+  - Water purifier demo and installation still pending.
+  - The technician installed the AC outdoor unit wrongly, it is vibrating.
+  - Need someone to install the chimney, booked a week ago.
+  - instalation pending since last week, plz send technician
+  - installation ke liye koi nahi aaya abhi tak
+  - technician ne galat fitting kar di, ab paani tapak raha hai
+  - mistri ne extra paise maange installation ke
+  - इंस्टॉलेशन के लिए अभी तक कोई नहीं आया।
+  - टेक्नीशियन ने ठीक से इंस्टॉल नहीं किया।
+  - इंस्टॉलेशन की तारीख बार-बार बदल रहे हैं।
+  - टेक्नीशियन ने इंस्टॉलेशन के लिए अतिरिक्त पैसे मांगे।
+  - इंस्टॉलेशनसाठी अजून कोणी आलं नाही.
+  - टेक्निशियन आलाच नाही.
+  - टेक्निशियनने एसी नीट बसवला नाही.
+  - installation sathi kuni aala nahi ajun
+  - technician ne extra paise magitle
+- id: payment_issue
+  name: Payment Issue
+  description: Money related problems - payment failed but amount deducted, order not confirmed after payment, refund pending or not received,
+    incorrect billing, overcharged, double charged, EMI / cashback / coupon not applied.
+  team: Payments & Refunds
+  sla_hours: 48
+  keywords:
+  - payment
+  - paid
+  - refund
+  - money
+  - deducted
+  - debited
+  - charged
+  - bill
+  - billing
+  - invoice
+  - amount
+  - transaction
+  - upi
+  - card
+  - emi
+  - cashback
+  - overcharged
+  - double charged
+  - पेमेंट
+  - भुगतान
+  - रिफंड
+  - पैसे
+  - पैसा
+  - कट गए
+  - बिल
+  - राशि
+  - रक्कम
+  - कापले
+  - परतावा
+  - ट्रांजेक्शन
+  - कैशबैक
+  - payment
+  - paise
+  - paisa
+  - refund
+  - kat gaye
+  - kata
+  - bill
+  - kaple
+  - rakkam
+  sub_issues:
+  - name: Payment deducted but order not confirmed
+    examples:
+    - money deducted but order not placed
+    - payment failed but amount debited
+    - पैसे कट गए लेकिन ऑर्डर कन्फर्म नहीं हुआ
+    - पैसे कापले पण ऑर्डर झाली नाही
+  - name: Refund pending
+    examples:
+    - refund not received yet
+    - returned the item but no refund
+    - रिफंड अभी तक नहीं मिला
+    - रिफंड अजून मिळाला नाही
+  - name: Incorrect billing / overcharged
+    examples:
+    - charged more than the listed price
+    - wrong amount on invoice
+    - बिल में ज्यादा पैसे लगाए
+    - बिलमध्ये जास्त रक्कम लावली
+  - name: Double / duplicate charge
+    examples:
+    - I was charged twice
+    - amount debited two times
+    - दो बार पैसे कट गए
+    - दोन वेळा पैसे कापले
+  - name: Cashback / coupon / EMI issue
+    examples:
+    - cashback not credited
+    - coupon discount not applied
+    - कैशबैक नहीं मिला
+  examples:
+  - Money was debited from my account but the order shows payment failed.
+  - I returned the product two weeks ago but have not received my refund.
+  - Refund is still pending even after cancellation.
+  - I was charged twice for the same order.
+  - The invoice shows a higher amount than the price on the website.
+  - Cashback of 500 rupees was not credited.
+  - Coupon discount was not applied at checkout but money was taken.
+  - UPI transaction failed but amount got debited.
+  - EMI is being charged even though I cancelled the order.
+  - paymnt failed but amont deducted from card
+  - paise kat gaye lekin order confirm nahi hua
+  - refund abhi tak nahi aaya, 15 din ho gaye
+  - bill me extra charge laga diya
+  - 2 baar paise kat gaye ek hi order ke
+  - पैसे कट गए लेकिन ऑर्डर कन्फर्म नहीं हुआ।
+  - रिफंड अभी तक नहीं मिला।
+  - बिल में ज्यादा पैसे लगा दिए गए हैं।
+  - मेरे खाते से दो बार पैसे कट गए।
+  - कैशबैक अभी तक नहीं आया।
+  - पेमेंट फेल हो गया लेकिन पैसे कट गए।
+  - पैसे कापले गेले पण ऑर्डर कन्फर्म झाली नाही.
+  - रिफंड अजून मिळाला नाही.
+  - बिलमध्ये जास्त रक्कम लावली आहे.
+  - माझ्या खात्यातून दोन वेळा पैसे कापले.
+  - paise kaple pan order confirm zali nahi
+  - refund ajun milala nahi
+- id: service_issue
+  name: Service Issue
+  description: Problems with the company's customer support itself - rude or unhelpful staff, complaint not resolved, repeated follow-ups, no
+    response, long waiting time, unable to reach customer care, false promises.
+  team: Customer Experience
+  sla_hours: 24
+  keywords:
+  - customer care
+  - customer service
+  - support
+  - helpline
+  - call centre
+  - executive
+  - agent
+  - rude
+  - no response
+  - not resolved
+  - unresolved
+  - ticket
+  - complaint
+  - follow up
+  - escalate
+  - waiting
+  - hold
+  - कस्टमर केयर
+  - ग्राहक सेवा
+  - सपोर्ट
+  - शिकायत
+  - जवाब
+  - समाधान
+  - बदतमीजी
+  - कॉल
+  - कस्टमर केअर
+  - तक्रार
+  - उत्तर
+  - प्रतिसाद
+  - उद्धट
+  - customer care
+  - support
+  - shikayat
+  - jawab
+  - samadhan
+  - takrar
+  - uttar
+  - call
+  sub_issues:
+  - name: Poor / rude customer service
+    examples:
+    - customer care executive was rude
+    - support staff misbehaved
+    - कस्टमर केयर वाले ने बदतमीजी की
+    - कस्टमर केअरचा माणूस उद्धट बोलला
+  - name: Complaint not resolved
+    examples:
+    - my complaint is still not resolved
+    - raised many tickets, nothing done
+    - शिकायत का कोई समाधान नहीं हुआ
+    - तक्रारीचं निवारण झालं नाही
+  - name: Support delay / no response
+    examples:
+    - no reply to my emails
+    - nobody picks up the helpline
+    - कोई जवाब नहीं देता
+    - कोणी उत्तर देत नाही
+  - name: Long wait / unreachable support
+    examples:
+    - kept on hold for 40 minutes
+    - chat support never connects
+  examples:
+  - Customer care executive was very rude and disconnected the call.
+  - I have raised 4 complaints but none of them is resolved.
+  - Nobody replies to my emails, very poor customer service.
+  - I was kept on hold for 45 minutes and then the call dropped.
+  - Support keeps promising a callback but no one ever calls back.
+  - The ticket was closed without solving my problem.
+  - Your helpline number is always busy, cannot reach anyone.
+  - Every time I call I have to explain the issue again from the start.
+  - Chat support gives copy paste answers and does not help.
+  - customer care wale phone hi nahi uthate
+  - complaint kiye 2 hafte ho gaye koi solution nahi mila
+  - support team bilkul bekaar hai, koi help nahi karta
+  - कस्टमर केयर वाले फोन नहीं उठाते।
+  - मेरी शिकायत का अभी तक कोई समाधान नहीं हुआ।
+  - कस्टमर सर्विस वाले ने बहुत बदतमीजी से बात की।
+  - ईमेल का कोई जवाब नहीं आता।
+  - कस्टमर केअरला फोन केला पण कोणी उत्तर देत नाही.
+  - तक्रार करून आठवडा झाला, अजून काहीच झालं नाही.
+  - सपोर्ट टीम काहीच मदत करत नाही.
+  - customer care la call kela tar koni uchalat nahi
+  - takrar keli pan kahi uttar nahi
+- id: device_issue
+  name: Device Issue
+  description: Technical malfunction of an electronic device or gadget - device not turning on, connectivity problems (WiFi, Bluetooth, network,
+    pairing), hardware faults (screen, battery, charging, speaker, camera, overheating), hanging, restarting, software or app crashing on the
+    device.
+  team: Technical Support - Devices
+  sla_hours: 48
+  keywords:
+  - device
+  - phone
+  - mobile
+  - laptop
+  - tablet
+  - smartwatch
+  - router
+  - wifi
+  - bluetooth
+  - network
+  - connect
+  - connectivity
+  - pairing
+  - battery
+  - charging
+  - charger
+  - screen
+  - display
+  - touch
+  - speaker
+  - camera
+  - overheating
+  - hang
+  - restart
+  - boot
+  - turn on
+  - switch on
+  - software
+  - update
+  - डिवाइस
+  - मोबाइल
+  - फोन
+  - लैपटॉप
+  - चार्ज
+  - बैटरी
+  - स्क्रीन
+  - वाईफाई
+  - ब्लूटूथ
+  - नेटवर्क
+  - कनेक्ट
+  - हैंग
+  - गरम
+  - डिव्हाइस
+  - चालू
+  - चार्जिंग
+  - बॅटरी
+  - लॅपटॉप
+  - device
+  - mobile
+  - charge
+  - battery
+  - screen
+  - hang
+  - garam
+  - chalu
+  - connect
+  sub_issues:
+  - name: Device not turning on
+    examples:
+    - device does not switch on
+    - phone is dead and won't boot
+    - डिवाइस ऑन नहीं हो रहा
+    - डिव्हाइस चालू होत नाही
+  - name: Connectivity problem
+    examples:
+    - wifi keeps disconnecting
+    - bluetooth not pairing
+    - नेटवर्क नहीं आ रहा
+    - वायफाय कनेक्ट होत नाही
+  - name: Battery / charging problem
+    examples:
+    - phone not charging
+    - battery drains very fast
+    - मोबाइल चार्ज नहीं हो रहा
+    - बॅटरी लवकर संपते
+  - name: Hardware fault (screen / speaker / camera)
+    examples:
+    - screen flickering
+    - speaker not working
+    - camera is blurry
+    - स्क्रीन काली हो गई
+    - स्क्रीनवर रेषा येतात
+  - name: Hanging / overheating / software crash
+    examples:
+    - laptop hangs every few minutes
+    - device overheats
+    - app keeps crashing
+    - फोन बहुत गरम होता है
+    - लॅपटॉप सारखा हँग होतो
+  examples:
+  - My device is not turning on.
+  - The phone does not switch on even after charging the whole night.
+  - Laptop keeps restarting on its own.
+  - WiFi keeps disconnecting every few minutes.
+  - Bluetooth earbuds are not pairing with my phone.
+  - The smartwatch is not syncing with the app.
+  - Router shows no internet even though the lights are on.
+  - The phone battery drains from 100 to 20 in two hours.
+  - Mobile is not charging, the charging port seems loose.
+  - Screen is flickering and has green lines on it.
+  - The laptop gets extremely hot and shuts down.
+  - Touch screen is not responding.
+  - The speaker of my tablet makes crackling sound.
+  - After the software update the phone hangs a lot.
+  - The smart TV cannot connect to WiFi.
+  - phne not chargng and battry drains fast
+  - mobile on hi nahi ho raha
+  - laptop baar baar hang ho raha hai
+  - bluetooth connect nahi ho raha earphones se
+  - phone bahut garam ho jata hai
+  - मेरा डिवाइस ऑन नहीं हो रहा है।
+  - मोबाइल चार्ज नहीं हो रहा।
+  - वाईफाई बार-बार डिस्कनेक्ट हो रहा है।
+  - स्क्रीन पर लाइनें आ रही हैं।
+  - लैपटॉप बहुत गरम हो जाता है और बंद हो जाता है।
+  - ब्लूटूथ कनेक्ट नहीं हो रहा है।
+  - फोन चार्ज होत नाही.
+  - वायफाय कनेक्ट होत नाही.
+  - स्क्रीन काळी पडली आहे.
+  - माझा लॅपटॉप सारखा हँग होतो.
+  - मोबाईल खूप गरम होतो.
+  - majha phone chalu hot nahi
+  - laptop sarkha hang hota
+- id: other
+  name: Other
+  description: Anything that is not one of the specific issue types above - general enquiries, account / address / profile changes, feedback or
+    praise, suggestions, offers and promotions, unrelated or unclear messages.
+  team: General Support
+  sla_hours: 72
+  keywords:
+  - address change
+  - update address
+  - account
+  - password
+  - login
+  - offer
+  - discount
+  - sale
+  - suggestion
+  - feedback
+  - thank
+  - thanks
+  - invoice copy
+  - gst
+  - store
+  - franchise
+  - job
+  - पता बदल
+  - अकाउंट
+  - पासवर्ड
+  - ऑफर
+  - सुझाव
+  - धन्यवाद
+  - पत्ता बदल
+  - सूचना
+  - offer
+  - sujhav
+  - dhanyavad
+  - password
+  sub_issues:
+  - name: General enquiry
+    examples:
+    - when is the next sale
+    - do you have stores in Pune
+    - क्या आपका स्टोर नागपुर में है
+  - name: Account / profile request
+    examples:
+    - change my registered mobile number
+    - unable to reset password
+    - मेरा पता बदलना है
+  - name: Feedback / suggestion
+    examples:
+    - you should add more payment options
+    - great experience, thank you
+    - सेवा बहुत अच्छी लगी
+  examples:
+  - I want to change the delivery address on my profile.
+  - When is your next big sale starting?
+  - Do you have a service centre in Nagpur?
+  - Please send me a copy of the GST invoice for my records.
+  - How can I become a seller on your platform?
+  - I forgot my password and the reset link is not coming.
+  - Please stop sending me promotional SMS.
+  - Your app should have a dark mode, it would be nice.
+  - Thank you, the experience was good overall.
+  - The delivery person was very courteous, thanks a lot.
+  - Installation team did a wonderful job, really happy with the service.
+  - Very satisfied with the product, great value for money.
+  - I want to know about the extended warranty plans.
+  - Are you hiring for delivery partner jobs?
+  - mujhe apna mobile number update karna hai
+  - aapke naye offers kab aayenge
+  - मुझे अपना पता बदलना है।
+  - क्या आपके पास पुणे में कोई स्टोर है?
+  - मुझे जीएसटी बिल की कॉपी चाहिए।
+  - मला माझा पत्ता बदलायचा आहे.
+  - तुमची सेवा खूप छान आहे, धन्यवाद.
+  - आपकी टीम ने बहुत अच्छा काम किया, शुक्रिया।
+  - तुमचा पुढचा सेल कधी आहे?
+  - नागपूरमध्ये सर्विस सेंटर आहे का?
+  - majha mobile number badlaycha aahe
+- id: new_category
+  name: new category
+  description: aggricultural information
+  team: Field Service - Installation
+  sla_hours: 48
+  keywords: []
+  sub_issues: []
+  examples:
+  - '4'
+  - '3'
+  - '3'

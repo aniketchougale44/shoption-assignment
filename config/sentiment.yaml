@@ -1,0 +1,52 @@
+# Few-shot exemplars for the multilingual sentiment head.
+# The same embedding model used for classification is reused, so sentiment
+# costs zero extra model downloads. A multilingual lexicon (app/core/sentiment.py)
+# is blended in for negation- and intensity-awareness.
+
+Negative:
+  - This is the worst service I have ever experienced.
+  - Very disappointed, the product broke in two days.
+  - I am extremely frustrated, nobody is helping me.
+  - Pathetic support, I will never buy from you again.
+  - My money is stuck and no one cares, totally unacceptable.
+  - Product not working and customer care is useless.
+  - still not delivered, really angry now
+  - bahut bekaar service hai, paisa barbaad ho gaya
+  - ekdum ghatiya product, kabhi nahi lunga dobara
+  - बहुत ही खराब अनुभव रहा, बेहद निराश हूँ।
+  - पैसे भी गए और सामान भी नहीं आया, बहुत परेशान हूँ।
+  - सबसे घटिया सर्विस है।
+  - खूप वाईट अनुभव आला, अजिबात समाधानी नाही.
+  - पैसे गेले आणि वस्तूही मिळाली नाही, खूप त्रास झाला.
+  - khup vait service aahe
+  - My order has not been delivered yet.
+  - Refund is still pending.
+  - रिफंड अभी तक नहीं मिला।
+
+Neutral:
+  - I want to change my delivery address.
+  - When will my order be delivered?
+  - Please share the status of my refund request.
+  - Can you tell me the warranty period of this product?
+  - I would like to schedule the installation for Saturday.
+  - order status kya hai?
+  - installation ki date batao please
+  - मेरे ऑर्डर का स्टेटस क्या है?
+  - कृपया इंस्टॉलेशन की तारीख बताएं।
+  - माझ्या ऑर्डरची स्थिती काय आहे?
+  - कृपया इंस्टॉलेशनची तारीख सांगा.
+  - I need a copy of my invoice.
+
+Positive:
+  - Thank you so much, the delivery was very quick.
+  - Great product, works perfectly. Happy with the purchase.
+  - The technician was very polite and did a neat job.
+  - Excellent customer support, my issue was solved in minutes.
+  - Refund received quickly, thanks for the support.
+  - bahut badhiya service, thank you
+  - delivery time pe ho gayi, khush hu
+  - बहुत अच्छी सर्विस, धन्यवाद।
+  - प्रोडक्ट बहुत बढ़िया है, मैं खुश हूँ।
+  - खूप छान सेवा, धन्यवाद.
+  - टेक्निशियनने खूप छान काम केलं.
+  - khup chhan product aahe, thank you

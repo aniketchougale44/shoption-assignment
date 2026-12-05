@@ -1,0 +1,132 @@
+{"text": "Product is not working properly.", "lang": "en", "categories": ["product_issue"], "tags": ["assignment-example"]}
+{"text": "मेरा प्रोडक्ट अभी तक डिलीवर नहीं हुआ।", "lang": "hi", "categories": ["delivery_issue"], "tags": ["assignment-example"]}
+{"text": "माझं डिव्हाइस चालू होत नाहीये.", "lang": "mr", "categories": ["device_issue"], "tags": ["assignment-example"]}
+{"text": "Payment deducted but order not confirmed.", "lang": "en", "categories": ["payment_issue"], "tags": ["assignment-example"]}
+{"text": "Installation अजून झालेलं नाही.", "lang": "mr-en", "categories": ["installation_issue"], "tags": ["assignment-example", "code-mixed"]}
+{"text": "The blender I bought last month makes a burning smell and stops after a minute.", "lang": "en", "categories": ["product_issue"], "tags": []}
+{"text": "Got the dinner set today, three plates were shattered inside the box.", "lang": "en", "categories": ["product_issue"], "tags": []}
+{"text": "Induction cooktop takes forever to heat, performance is terrible.", "lang": "en", "categories": ["product_issue"], "tags": []}
+{"text": "The jeans stitching came apart after one wash, such bad quality.", "lang": "en", "categories": ["product_issue"], "tags": []}
+{"text": "the iron box is not heating at all, its defectve", "lang": "en", "categories": ["product_issue"], "tags": ["typo"]}
+{"text": "Fan making weird rattling noise since day one, want exchange.", "lang": "en", "categories": ["product_issue"], "tags": ["informal"]}
+{"text": "प्रेशर कुकर की सीटी काम नहीं करती और ढक्कन से भाप निकलती है।", "lang": "hi", "categories": ["product_issue"], "tags": []}
+{"text": "जो कुर्सी आई है उसका एक पैर टूटा हुआ है।", "lang": "hi", "categories": ["product_issue"], "tags": []}
+{"text": "एसी कमरे को बिल्कुल ठंडा नहीं कर पा रहा।", "lang": "hi", "categories": ["product_issue"], "tags": []}
+{"text": "हीटर बहुत घटिया क्वालिटी का निकला, एक हफ्ते में खराब।", "lang": "hi", "categories": ["product_issue"], "tags": []}
+{"text": "आलेल्या टेबलाचा काच फुटलेला होता.", "lang": "mr", "categories": ["product_issue"], "tags": []}
+{"text": "कूलरमधून गार हवा येत नाही, काहीच उपयोग नाही.", "lang": "mr", "categories": ["product_issue"], "tags": []}
+{"text": "इस्त्री गरमच होत नाही, खराब वस्तू पाठवली.", "lang": "mr", "categories": ["product_issue"], "tags": []}
+{"text": "mixer ka blade 3 din me hi toot gaya, quality bekar hai", "lang": "hi-en", "categories": ["product_issue"], "tags": ["romanized"]}
+{"text": "fridge ki cooling bahut kam hai, sabzi kharab ho rahi hai", "lang": "hi-en", "categories": ["product_issue"], "tags": ["romanized"]}
+{"text": "geyser cha pani garam hot nahi, product bekar aahe", "lang": "mr-en", "categories": ["product_issue"], "tags": ["romanized"]}
+{"text": "Sofa delivered with a torn cushion cover and broken leg", "lang": "en", "categories": ["product_issue"], "tags": []}
+{"text": "Where is my package? It was supposed to come 4 days ago.", "lang": "en", "categories": ["delivery_issue"], "tags": []}
+{"text": "Order still shows 'in transit' for 12 days now.", "lang": "en", "categories": ["delivery_issue"], "tags": []}
+{"text": "I ordered a 1 kg pack but you delivered 500 g pack.", "lang": "en", "categories": ["delivery_issue"], "tags": []}
+{"text": "The delivery guy never called and marked it as customer not available.", "lang": "en", "categories": ["delivery_issue"], "tags": []}
+{"text": "my shipmnt hasnt reached yet, very late", "lang": "en", "categories": ["delivery_issue"], "tags": ["typo"]}
+{"text": "Parcel was handed to the security guard of another building.", "lang": "en", "categories": ["delivery_issue"], "tags": []}
+{"text": "पार्सल अभी तक मेरे घर नहीं पहुंचा, ट्रैकिंग भी अपडेट नहीं हो रही।", "lang": "hi", "categories": ["delivery_issue"], "tags": []}
+{"text": "मैंने काला फोन कवर मंगवाया था, लाल रंग का भेज दिया।", "lang": "hi", "categories": ["delivery_issue"], "tags": []}
+{"text": "डिलीवरी की तारीख निकल गई लेकिन सामान नहीं आया।", "lang": "hi", "categories": ["delivery_issue"], "tags": []}
+{"text": "कूरियर वाला किसी और को पार्सल दे गया।", "lang": "hi", "categories": ["delivery_issue"], "tags": []}
+{"text": "आठ दिवस झाले, माझं पार्सल अजूनही मिळालं नाही.", "lang": "mr", "categories": ["delivery_issue"], "tags": []}
+{"text": "मी मागवलेली वस्तू सोडून दुसरीच वस्तू आली.", "lang": "mr", "categories": ["delivery_issue"], "tags": []}
+{"text": "डिलिव्हरी बॉयने पार्सल शेजाऱ्यांकडे ठेवलं आणि मला कळवलं पण नाही.", "lang": "mr", "categories": ["delivery_issue"], "tags": []}
+{"text": "bhai mera order kab aayega, 10 din ho gaye", "lang": "hi-en", "categories": ["delivery_issue"], "tags": ["romanized", "informal"]}
+{"text": "wrong address pe deliver kar diya, ab kya karu", "lang": "hi-en", "categories": ["delivery_issue"], "tags": ["romanized"]}
+{"text": "order ajun pochla nahi, tracking pan update hot nahi", "lang": "mr-en", "categories": ["delivery_issue"], "tags": ["romanized"]}
+{"text": "Delivery अजून पेंडिंग आहे, कधी येणार सांगा.", "lang": "mr-en", "categories": ["delivery_issue"], "tags": ["code-mixed"]}
+{"text": "Order deliver होने में बहुत late हो रहा है।", "lang": "hi-en", "categories": ["delivery_issue"], "tags": ["code-mixed"]}
+{"text": "Technician was supposed to come yesterday for fitting the chimney, nobody showed up.", "lang": "en", "categories": ["installation_issue"], "tags": []}
+{"text": "It has been a week since delivery and the dishwasher is still not installed.", "lang": "en", "categories": ["installation_issue"], "tags": []}
+{"text": "The engineer drilled the wall at the wrong place while mounting the TV.", "lang": "en", "categories": ["installation_issue"], "tags": []}
+{"text": "Installer demanded 800 rupees extra for copper pipe.", "lang": "en", "categories": ["installation_issue"], "tags": []}
+{"text": "pls schedule instalation for my water purifier, still waiting", "lang": "en", "categories": ["installation_issue"], "tags": ["typo"]}
+{"text": "AC fitting done badly, water dripping inside the room from the indoor unit.", "lang": "en", "categories": ["installation_issue"], "tags": []}
+{"text": "वॉशिंग मशीन लगाने के लिए अब तक कोई टेक्नीशियन नहीं आया।", "lang": "hi", "categories": ["installation_issue"], "tags": []}
+{"text": "इंस्टॉलेशन वाले ने पाइप ठीक से नहीं जोड़ा, पानी लीक हो रहा है।", "lang": "hi", "categories": ["installation_issue"], "tags": []}
+{"text": "तीन बार इंस्टॉलेशन की तारीख दी, एक बार भी कोई नहीं आया।", "lang": "hi", "categories": ["installation_issue"], "tags": []}
+{"text": "टीव्ही भिंतीवर लावायला अजून कोणी आलं नाही.", "lang": "mr", "categories": ["installation_issue"], "tags": []}
+{"text": "टेक्निशियनने पाइप चुकीचा जोडला, आता पाणी गळतंय.", "lang": "mr", "categories": ["installation_issue"], "tags": []}
+{"text": "इन्स्टॉलेशनसाठी तीन वेळा वेळ दिली पण कोणीच आलं नाही.", "lang": "mr", "categories": ["installation_issue"], "tags": []}
+{"text": "chimney lagane wala abhi tak nahi aaya, 5 din ho gaye", "lang": "hi-en", "categories": ["installation_issue"], "tags": ["romanized"]}
+{"text": "installation wale ne 500 rupay extra maange", "lang": "hi-en", "categories": ["installation_issue"], "tags": ["romanized"]}
+{"text": "AC basvayla technician ajun aala nahi", "lang": "mr-en", "categories": ["installation_issue"], "tags": ["romanized"]}
+{"text": "Technician ने installation अर्धवट सोडलं.", "lang": "mr-en", "categories": ["installation_issue"], "tags": ["code-mixed"]}
+{"text": "Money got debited twice for one order, please reverse it.", "lang": "en", "categories": ["payment_issue"], "tags": []}
+{"text": "Cancelled the order on 3rd, refund still not in my bank account.", "lang": "en", "categories": ["payment_issue"], "tags": []}
+{"text": "You charged me delivery fee though it said free delivery.", "lang": "en", "categories": ["payment_issue"], "tags": []}
+{"text": "Card payment shows success in bank but your app says payment pending.", "lang": "en", "categories": ["payment_issue"], "tags": []}
+{"text": "refnd not recieved after return pickup, its been 3 weeks", "lang": "en", "categories": ["payment_issue"], "tags": ["typo"]}
+{"text": "The no-cost EMI turned out to have interest charges on my statement.", "lang": "en", "categories": ["payment_issue"], "tags": []}
+{"text": "रिटर्न किए हुए 20 दिन हो गए, पैसे वापस नहीं आए।", "lang": "hi", "categories": ["payment_issue"], "tags": []}
+{"text": "यूपीआई से भुगतान किया, पैसे कट गए पर ऑर्डर फेल दिखा रहा है।", "lang": "hi", "categories": ["payment_issue"], "tags": []}
+{"text": "बिल में दिखाई गई कीमत वेबसाइट की कीमत से ज्यादा है।", "lang": "hi", "categories": ["payment_issue"], "tags": []}
+{"text": "कैशबैक का वादा किया था, अभी तक खाते में नहीं आया।", "lang": "hi", "categories": ["payment_issue"], "tags": []}
+{"text": "ऑर्डर रद्द केली तरी पैसे परत आले नाहीत.", "lang": "mr", "categories": ["payment_issue"], "tags": []}
+{"text": "एकाच ऑर्डरसाठी कार्डवरून दोनदा पैसे गेले.", "lang": "mr", "categories": ["payment_issue"], "tags": []}
+{"text": "बिलात वस्तूच्या किमतीपेक्षा जास्त पैसे घेतले.", "lang": "mr", "categories": ["payment_issue"], "tags": []}
+{"text": "paise cut ho gaye but order place nahi hua", "lang": "hi-en", "categories": ["payment_issue"], "tags": ["romanized"]}
+{"text": "return kiya tha, refund kab milega? 2 hafte ho gaye", "lang": "hi-en", "categories": ["payment_issue"], "tags": ["romanized"]}
+{"text": "majhe paise parat kadhi milnar? refund pending aahe", "lang": "mr-en", "categories": ["payment_issue"], "tags": ["romanized"]}
+{"text": "Payment करताना पैसे कापले गेले पण order झाली नाही.", "lang": "mr-en", "categories": ["payment_issue"], "tags": ["code-mixed"]}
+{"text": "I have called your helpline six times and every agent gives a different answer.", "lang": "en", "categories": ["service_issue"], "tags": []}
+{"text": "Your executive hung up on me while I was still talking. Very unprofessional.", "lang": "en", "categories": ["service_issue"], "tags": []}
+{"text": "Complaint ticket closed without any resolution, nobody even contacted me.", "lang": "en", "categories": ["service_issue"], "tags": []}
+{"text": "Waited 50 minutes on chat and the agent just disappeared.", "lang": "en", "categories": ["service_issue"], "tags": []}
+{"text": "no one from support replyed to my mails since last week", "lang": "en", "categories": ["service_issue"], "tags": ["typo"]}
+{"text": "Promised a callback within 24 hours, three days later still nothing.", "lang": "en", "categories": ["service_issue"], "tags": []}
+{"text": "कस्टमर केयर पर कॉल करो तो घंटों होल्ड पर रखते हैं।", "lang": "hi", "categories": ["service_issue"], "tags": []}
+{"text": "आपके एजेंट ने मुझसे बहुत रूखे तरीके से बात की।", "lang": "hi", "categories": ["service_issue"], "tags": []}
+{"text": "पांच बार शिकायत कर चुका हूँ, कोई सुनवाई नहीं हो रही।", "lang": "hi", "categories": ["service_issue"], "tags": []}
+{"text": "हेल्पलाइनवर कोणीच फोन उचलत नाही.", "lang": "mr", "categories": ["service_issue"], "tags": []}
+{"text": "तुमच्या प्रतिनिधीने माझ्याशी उद्धटपणे बोललं.", "lang": "mr", "categories": ["service_issue"], "tags": []}
+{"text": "चार वेळा तक्रार केली तरी कोणी दखल घेतली नाही.", "lang": "mr", "categories": ["service_issue"], "tags": []}
+{"text": "customer care wale bas wait karo bolte hai, koi solution nahi", "lang": "hi-en", "categories": ["service_issue"], "tags": ["romanized"]}
+{"text": "support team ne meri complaint bina solve kiye close kar di", "lang": "hi-en", "categories": ["service_issue"], "tags": ["romanized"]}
+{"text": "customer care madhe koni neet bolat nahi, khup vait anubhav", "lang": "mr-en", "categories": ["service_issue"], "tags": ["romanized"]}
+{"text": "Customer support ला कितीदा mail केला, reply नाही.", "lang": "mr-en", "categories": ["service_issue"], "tags": ["code-mixed"]}
+{"text": "My tablet shows a black screen even though it vibrates when I press power.", "lang": "en", "categories": ["device_issue"], "tags": []}
+{"text": "The laptop's WiFi adapter cannot find any networks.", "lang": "en", "categories": ["device_issue"], "tags": []}
+{"text": "Phone gets heated up while charging and battery swelled.", "lang": "en", "categories": ["device_issue"], "tags": []}
+{"text": "Smart speaker keeps losing Bluetooth connection.", "lang": "en", "categories": ["device_issue"], "tags": []}
+{"text": "my handset is stuck on boot logo, wont start", "lang": "en", "categories": ["device_issue"], "tags": ["informal"]}
+{"text": "Camera app crashes every time I open it after the latest update.", "lang": "en", "categories": ["device_issue"], "tags": []}
+{"text": "The keyboard of the laptop types wrong letters.", "lang": "en", "categories": ["device_issue"], "tags": []}
+{"text": "फोन बार-बार अपने आप रीस्टार्ट हो जाता है।", "lang": "hi", "categories": ["device_issue"], "tags": []}
+{"text": "टैबलेट की टच स्क्रीन काम नहीं कर रही।", "lang": "hi", "categories": ["device_issue"], "tags": []}
+{"text": "राउटर से इंटरनेट बार-बार कट जाता है।", "lang": "hi", "categories": ["device_issue"], "tags": []}
+{"text": "मोबाइल की बैटरी दो घंटे भी नहीं चलती।", "lang": "hi", "categories": ["device_issue"], "tags": []}
+{"text": "मोबाईलचा स्पीकर बंद पडला आहे.", "lang": "mr", "categories": ["device_issue"], "tags": []}
+{"text": "लॅपटॉप वायफायला कनेक्ट होत नाही.", "lang": "mr", "categories": ["device_issue"], "tags": []}
+{"text": "टॅबलेट चार्जिंगला लावला तरी चार्ज होत नाही.", "lang": "mr", "categories": ["device_issue"], "tags": []}
+{"text": "phone ka display flicker kar raha hai", "lang": "hi-en", "categories": ["device_issue"], "tags": ["romanized"]}
+{"text": "earbuds phone se pair hi nahi ho rahe", "lang": "hi-en", "categories": ["device_issue"], "tags": ["romanized"]}
+{"text": "majha laptop chalu hot nahi, power button dabla tari kahi hot nahi", "lang": "mr-en", "categories": ["device_issue"], "tags": ["romanized"]}
+{"text": "Phone चा network सारखा जातो.", "lang": "mr-en", "categories": ["device_issue"], "tags": ["code-mixed"]}
+{"text": "Laptop बहुत hang होता है, काम नहीं कर पा रहा।", "lang": "hi-en", "categories": ["device_issue"], "tags": ["code-mixed"]}
+{"text": "How do I update the email id linked to my account?", "lang": "en", "categories": ["other"], "tags": []}
+{"text": "Is there any exchange offer on old washing machines?", "lang": "en", "categories": ["other"], "tags": []}
+{"text": "Great job team, keep it up!", "lang": "en", "categories": ["other"], "tags": []}
+{"text": "I would like to know your store timings on Sunday.", "lang": "en", "categories": ["other"], "tags": []}
+{"text": "Please unsubscribe me from your newsletter emails.", "lang": "en", "categories": ["other"], "tags": []}
+{"text": "क्या मैं अपना रजिस्टर्ड मोबाइल नंबर बदल सकता हूँ?", "lang": "hi", "categories": ["other"], "tags": []}
+{"text": "दिवाली सेल कब से शुरू हो रही है?", "lang": "hi", "categories": ["other"], "tags": []}
+{"text": "तुमच्या ॲपमध्ये मराठी भाषेचा पर्याय द्या.", "lang": "mr", "categories": ["other"], "tags": []}
+{"text": "पुण्यात तुमचं शोरूम कुठे आहे?", "lang": "mr", "categories": ["other"], "tags": []}
+{"text": "mujhe franchise lena hai, kaise apply karu?", "lang": "hi-en", "categories": ["other"], "tags": ["romanized"]}
+{"text": "The parcel came 5 days late and the bottle inside was leaking and broken.", "lang": "en", "categories": ["delivery_issue", "product_issue"], "tags": ["multi-label"]}
+{"text": "Refund pending for 2 weeks and customer care is not responding to my calls.", "lang": "en", "categories": ["payment_issue", "service_issue"], "tags": ["multi-label"]}
+{"text": "AC installation was delayed by a week and now the AC is not cooling.", "lang": "en", "categories": ["installation_issue", "product_issue"], "tags": ["multi-label"]}
+{"text": "डिलीवरी 10 दिन लेट हुई और फोन चार्ज भी नहीं हो रहा।", "lang": "hi", "categories": ["delivery_issue", "device_issue"], "tags": ["multi-label"]}
+{"text": "पैसे दोनदा कापले आणि कस्टमर केअर काहीच उत्तर देत नाही.", "lang": "mr", "categories": ["payment_issue", "service_issue"], "tags": ["multi-label"]}
+{"text": "order late aaya aur product bhi damaged nikla", "lang": "hi-en", "categories": ["delivery_issue", "product_issue"], "tags": ["multi-label", "romanized"]}
+{"text": "আমার অর্ডার এখনও ডেলিভারি হয়নি।", "lang": "bn", "categories": ["delivery_issue"], "tags": ["regional"]}
+{"text": "টাকা কেটে নেওয়া হয়েছে কিন্তু অর্ডার কনফার্ম হয়নি।", "lang": "bn", "categories": ["payment_issue"], "tags": ["regional"]}
+{"text": "என் போன் சார்ஜ் ஆகவில்லை.", "lang": "ta", "categories": ["device_issue"], "tags": ["regional"]}
+{"text": "મારું રિફંડ હજુ સુધી મળ્યું નથી.", "lang": "gu", "categories": ["payment_issue"], "tags": ["regional"]}
+{"text": "ఉత్పత్తి పాడైపోయి వచ్చింది.", "lang": "te", "categories": ["product_issue"], "tags": ["regional"]}
+{"text": "ಇನ್ಸ್ಟಾಲೇಶನ್ ಇನ್ನೂ ಆಗಿಲ್ಲ.", "lang": "kn", "categories": ["installation_issue"], "tags": ["regional"]}
+{"text": "ਗਾਹਕ ਸੇਵਾ ਵਾਲੇ ਫ਼ੋਨ ਨਹੀਂ ਚੁੱਕਦੇ।", "lang": "pa", "categories": ["service_issue"], "tags": ["regional"]}
+{"text": "എന്റെ ഓർഡർ ഇതുവരെ എത്തിയില്ല.", "lang": "ml", "categories": ["delivery_issue"], "tags": ["regional"]}

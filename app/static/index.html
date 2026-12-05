@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint Intelligence - Multilingual Classifier</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f0f2f5; --border: #e2e5ea;
+  --text: #191919; --text-2: #5f6368; --accent: #257de0; --accent-soft: #e8f1fc;
+  --good: #0a7d2c; --warn: #b26b00; --serious: #c4501a; --critical: #c62828;
+  --radius: 10px; --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111214; --surface: #191919; --surface-2: #222326; --border: #2f3136;
+    --text: #efefef; --text-2: #9c9c9c; --accent: #338ced; --accent-soft: #1b2a3d;
+    --good: #3cb760; --warn: #e0a030; --serious: #ec7a45; --critical: #ef5350;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", sans-serif; background: var(--bg); color: var(--text); }
+header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 28px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+header h1 { font-size: 18px; margin: 0; }
+header .sub { color: var(--text-2); font-size: 13px; }
+.badges { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+nav { display: flex; gap: 4px; padding: 0 28px; background: var(--surface); border-bottom: 1px solid var(--border); }
+nav button { background: none; border: 0; padding: 12px 14px; font: inherit; color: var(--text-2); cursor: pointer; border-bottom: 2px solid transparent; }
+nav button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+nav .count { background: var(--critical); color: #fff; font-size: 11px; border-radius: 999px; padding: 0 6px; margin-left: 4px; }
+main { padding: 24px 28px; max-width: 1280px; margin: 0 auto; }
+.tab { display: none; } .tab.active { display: block; }
+.grid { display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.card h2 { font-size: 15px; margin: 0 0 12px; }
+textarea, input, select { width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+textarea { min-height: 120px; resize: vertical; }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; color: var(--text); }
+.chip:hover { border-color: var(--accent); }
+.muted { color: var(--text-2); }
+.result-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.cat { font-size: 20px; font-weight: 700; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.s-good { color: var(--good); } .s-warn { color: var(--warn); } .s-serious { color: var(--serious); } .s-critical { color: var(--critical); }
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 12px; margin: 12px 0; }
+.kv dt { color: var(--text-2); } .kv dd { margin: 0; }
+.meter { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; width: 180px; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.meter > span { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.summary { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+details { margin-top: 10px; } summary { cursor: pointer; color: var(--text-2); }
+pre { font-family: var(--mono); font-size: 12px; background: var(--surface-2); padding: 12px; border-radius: 8px; overflow: auto; max-height: 420px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-2); font-weight: 600; }
+.bars { display: grid; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: 180px 1fr 44px; gap: 10px; align-items: center; font-size: 13px; }
+.bar-track { height: 14px; position: relative; }
+.bar { height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar-row .val { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.bar-row:hover .bar { filter: brightness(1.1); }
+.stat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.tile .num { font-size: 28px; font-weight: 700; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+.empty { padding: 30px; text-align: center; color: var(--text-2); }
+.err { color: var(--critical); }
+.segments li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Complaint Intelligence</h1>
+    <div class="sub">Multilingual complaint classification · English · हिन्दी · मराठी · code-mixed · 10+ Indian languages</div>
+  </div>
+  <div class="badges" id="badges"></div>
+</header>
+<nav>
+  <button data-tab="classify" class="active">Classify</button>
+  <button data-tab="batch">Batch</button>
+  <button data-tab="review">Review queue <span class="count" id="reviewCount" hidden></span></button>
+  <button data-tab="analytics">Analytics</button>
+  <button data-tab="categories">Categories</button>
+  <a class="badge" style="margin:10px 0 10px auto;text-decoration:none" href="/docs" target="_blank">API docs ↗</a>
+</nav>
+<main>
+  <!-- ======================= CLASSIFY ======================= -->
+  <section class="tab active" id="tab-classify">
+    <div class="grid">
+      <div class="card">
+        <h2>Customer complaint</h2>
+        <textarea id="text" placeholder="Type or paste a complaint in any language…"></textarea>
+        <div class="chips" id="samples"></div>
+        <div class="row">
+          <button class="btn" id="go">Classify</button>
+          <label class="row muted" style="gap:6px;width:auto"><input type="checkbox" id="store" checked style="width:auto"> save to history</label>
+        </div>
+      </div>
+      <div class="card" id="result"><div class="empty">Results appear here.<br>Try one of the sample complaints.</div></div>
+    </div>
+  </section>
+
+  <!-- ======================= BATCH ======================= -->
+  <section class="tab" id="tab-batch">
+    <div class="card">
+      <h2>Batch classification</h2>
+      <p class="muted">One complaint per line, or load a .txt / .csv file (first column = complaint text).</p>
+      <textarea id="batchText" style="min-height:160px"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="batchGo">Classify all</button>
+        <input type="file" id="batchFile" accept=".txt,.csv" style="width:auto">
+        <button class="btn secondary" id="batchCsv" hidden>Download CSV</button>
+        <span class="muted" id="batchInfo"></span>
+      </div>
+      <div id="batchOut" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- ======================= REVIEW ======================= -->
+  <section class="tab" id="tab-review">
+    <div class="card">
+      <h2>Manual review queue</h2>
+      <p class="muted">Complaints the model was not confident about. Your decision is stored and (optionally) fed back into the model, which retrains immediately.</p>
+      <div id="reviewOut"></div>
+    </div>
+  </section>
+
+  <!-- ======================= ANALYTICS ======================= -->
+  <section class="tab" id="tab-analytics">
+    <div class="stat-tiles" id="tiles"></div>
+    <div class="two" id="charts"></div>
+  </section>
+
+  <!-- ======================= CATEGORIES ======================= -->
+  <section class="tab" id="tab-categories">
+    <div class="grid">
+      <div class="card">
+        <h2>Add / update a category</h2>
+        <p class="muted">No code change needed - the classifier retrains from these examples in seconds. Examples can be in any language.</p>
+        <label>Name</label><input id="cName" placeholder="e.g. Warranty Issue">
+        <label>Description</label><textarea id="cDesc" style="min-height:60px" placeholder="What belongs in this category"></textarea>
+        <label>Team</label><input id="cTeam" placeholder="e.g. Warranty Desk">
+        <label>Examples (one per line, min 3)</label><textarea id="cEx"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn" id="cSave">Save & retrain</button><span id="cMsg" class="muted"></span></div>
+      </div>
+      <div class="card"><h2>Configured categories</h2><div id="catList"></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const API = "/api/v1";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let categories = [];
+
+const SAMPLES = [
+  ["English", "Product is not working properly."],
+  ["Hindi", "मेरा प्रोडक्ट अभी तक डिलीवर नहीं हुआ।"],
+  ["Marathi", "माझं डिव्हाइस चालू होत नाहीये."],
+  ["Payment", "Payment deducted but order not confirmed."],
+  ["Marathi+English", "Installation अजून झालेलं नाही."],
+  ["Hinglish", "bhai paise kat gaye lekin order confirm nahi hua, refund kab milega?"],
+  ["Typos", "phne not chargng and the battry drains realy fast"],
+  ["Multi-issue", "Order came 6 days late and the TV screen was cracked. Customer care is also not responding!"],
+  ["Critical", "The heater caught fire and there was smoke everywhere, I will go to consumer court. Order OD98234512"],
+  ["Bengali", "আমার অর্ডার এখনও ডেলিভারি হয়নি।"],
+  ["Vague", "hello?? anyone there"],
+];
+
+async function api(path, opts = {}) {
+  const res = await fetch(API + path, { headers: { "Content-Type": "application/json" }, ...opts });
+  if (!res.ok) {
+    const detail = (await res.json().catch(() => ({}))).detail;
+    // FastAPI validation errors are a list of {loc, msg}; show them readably
+    const msg = Array.isArray(detail) ? detail.map((d) => `${(d.loc || []).slice(-1)[0] || ""}: ${(d.msg || "").replace(/^Value error, /, "")}`).join("; ") : detail;
+    throw new Error(msg || res.statusText);
+  }
+  return res.json();
+}
+
+// ---------------- tabs
+document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.id === "tab-" + b.dataset.tab));
+  ({ review: loadReview, analytics: loadStats, categories: loadCategories })[b.dataset.tab]?.();
+}));
+
+// ---------------- classify
+$("#samples").innerHTML = SAMPLES.map(([k, v], i) => `<button class="chip" data-i="${i}">${esc(k)}</button>`).join("");
+$("#samples").addEventListener("click", (e) => { const i = e.target.dataset.i; if (i !== undefined) { $("#text").value = SAMPLES[i][1]; classify(); } });
+$("#go").addEventListener("click", classify);
+$("#text").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) classify(); });
+
+const PRIORITY_CLS = { Low: "s-good", Medium: "s-warn", High: "s-serious", Critical: "s-critical" };
+const SENT_CLS = { Positive: "s-good", Neutral: "s-warn", Negative: "s-critical" };
+
+async function classify() {
+  const text = $("#text").value.trim();
+  if (!text) return;
+  $("#go").disabled = true;
+  try {
+    const r = await api("/classify", { method: "POST", body: JSON.stringify({ text, store: $("#store").checked }) });
+    $("#result").innerHTML = renderResult(r);
+    refreshCounts();
+  } catch (e) { $("#result").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  $("#go").disabled = false;
+}
+
+function renderResult(r) {
+  const review = r.status === "needs_review";
+  const lang = r.detected_language;
+  const ex = r.explanation;
+  const sec = r.secondary_categories.map((s) => `<span class="pill">${esc(s.name)} · ${(s.confidence * 100).toFixed(0)}%</span>`).join(" ");
+  const ents = Object.entries(r.entities).map(([k, v]) => `<span class="pill">${esc(k.replace("_", " "))}: ${esc(v)}</span>`).join(" ") || '<span class="muted">none</span>';
+  return `
+  <div class="result-head">
+    <span class="cat">${esc(r.predicted_category)}</span>
+    ${review ? '<span class="pill s-warn"><span class="dot"></span>Needs manual review</span>' : '<span class="pill s-good"><span class="dot"></span>Auto-classified</span>'}
+    <span class="pill ${PRIORITY_CLS[r.priority.level]}"><span class="dot"></span>Priority: ${r.priority.level}</span>
+  </div>
+  <div class="summary"><strong>Issue:</strong> ${esc(r.issue_summary)}</div>
+  ${review ? `<p class="muted">Why: ${esc(r.review_reasons.join("; "))}</p>` : ""}
+  <dl class="kv">
+    <dt>Confidence</dt><dd><span class="meter"><span style="width:${r.confidence * 100}%"></span></span>${(r.confidence * 100).toFixed(1)}% (${r.confidence_level})</dd>
+    <dt>Secondary</dt><dd>${sec || '<span class="muted">none</span>'}</dd>
+    <dt>Language</dt><dd>${esc(lang.name)} <span class="muted">· ${esc(lang.script)} · ${(lang.confidence * 100).toFixed(0)}%</span></dd>
+    <dt>Sentiment</dt><dd><span class="pill ${SENT_CLS[r.sentiment.label]}"><span class="dot"></span>${r.sentiment.label}</span> <span class="muted">polarity ${r.sentiment.polarity}</span></dd>
+    <dt>Route to</dt><dd>${r.routing ? `${esc(r.routing.team)} <span class="muted">· resolve within ${r.priority.target_resolution_hours} h</span>` : '<span class="muted">human triage</span>'}</dd>
+    <dt>Entities</dt><dd>${ents}</dd>
+    <dt>Priority reasons</dt><dd>${r.priority.reasons.length ? esc(r.priority.reasons.join("; ")) : '<span class="muted">-</span>'}</dd>
+    <dt>Top candidates</dt><dd>${r.suggested_categories.map((s) => `${esc(s.name)} ${(s.score * 100).toFixed(0)}%`).join(" · ")}</dd>
+    <dt>Decided by</dt><dd>${esc(r.decided_by)} <span class="muted">· ${r.processing_ms} ms</span></dd>
+  </dl>
+  <details><summary>Why this answer? (explainability)</summary>
+    <dl class="kv">
+      <dt>Normalised text</dt><dd>${esc(ex.normalized_text)}</dd>
+      ${ex.romanized_gloss ? `<dt>Romanized gloss</dt><dd>${esc(ex.romanized_gloss)}</dd>` : ""}
+      ${ex.corrections.length ? `<dt>Corrections</dt><dd>${ex.corrections.map((c) => `${esc(c.from)} → ${esc(c.to)}`).join(", ")}</dd>` : ""}
+      <dt>Closest examples</dt><dd>${ex.nearest_examples.map((n) => `“${esc(n.text)}” <span class="muted">(${esc(n.category)}, sim ${n.similarity})</span>`).join("<br>")}</dd>
+      <dt>Component scores</dt><dd>semantic ${ex.component_scores.semantic_logreg} · kNN ${ex.component_scores.semantic_knn} · lexical ${ex.component_scores.lexical ?? "n/a"}</dd>
+      ${ex.segments.length ? `<dt>Clauses</dt><dd><ul class="segments">${ex.segments.map((s) => `<li>“${esc(s.text)}” → ${esc(s.category)} (${(s.confidence * 100).toFixed(0)}%)</li>`).join("")}</ul></dd>` : ""}
+    </dl>
+  </details>
+  <details><summary>Raw JSON</summary><pre>${esc(JSON.stringify(r, null, 2))}</pre></details>`;
+}
+
+// ---------------- batch
+let lastBatch = [];
+$("#batchFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  let lines = (await f.text()).split(/\r?\n/).filter((l) => l.trim());
+  if (f.name.endsWith(".csv")) {
+    lines = lines.map((l) => { const m = l.match(/^"((?:[^"]|"")*)"/); return m ? m[1].replace(/""/g, '"') : l.split(",")[0]; });
+    if (/complaint|text/i.test(lines[0])) lines.shift();
+  }
+  $("#batchText").value = lines.join("\n");
+});
+$("#batchGo").addEventListener("click", async () => {
+  const lines = $("#batchText").value.split(/\n/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return;
+  $("#batchGo").disabled = true; $("#batchInfo").textContent = `Classifying ${lines.length}…`;
+  try {
+    const t0 = performance.now();
+    const r = await api("/classify/batch", { method: "POST", body: JSON.stringify({ complaints: lines.map((text) => ({ text })) }) });
+    lastBatch = r.results;
+    $("#batchInfo").textContent = `${r.count} done in ${((performance.now() - t0) / 1000).toFixed(1)} s · ${r.auto_classified} auto · ${r.needs_review} to review`;
+    $("#batchOut").innerHTML = `<table><thead><tr><th>Complaint</th><th>Language</th><th>Category</th><th>Conf.</th><th>Sentiment</th><th>Priority</th><th>Summary</th></tr></thead><tbody>${
+      r.results.map((x) => `<tr><td>${esc(x.original_text)}</td><td>${esc(x.detected_language.name)}</td><td><strong>${esc(x.predicted_category)}</strong>${x.secondary_categories.length ? "<br><span class='muted'>+ " + esc(x.secondary_categories.map((s) => s.name).join(", ")) + "</span>" : ""}</td><td>${(x.confidence * 100).toFixed(0)}%</td><td class="${SENT_CLS[x.sentiment.label]}">${x.sentiment.label}</td><td class="${PRIORITY_CLS[x.priority.level]}">${x.priority.level}</td><td>${esc(x.issue_summary)}</td></tr>`).join("")
+    }</tbody></table>`;
+    $("#batchCsv").hidden = false;
+    refreshCounts();
+  } catch (e) { $("#batchInfo").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  $("#batchGo").disabled = false;
+});
+$("#batchCsv").addEventListener("click", () => {
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [["complaint", "language", "category", "secondary", "confidence", "sentiment", "priority", "status", "summary"]]
+    .concat(lastBatch.map((x) => [x.original_text, x.detected_language.name, x.predicted_category, x.secondary_categories.map((s) => s.name).join("; "), x.confidence, x.sentiment.label, x.priority.level, x.status, x.issue_summary]));
+  const blob = new Blob(["﻿" + rows.map((r) => r.map(q).join(",")).join("\n")], { type: "text/csv" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "classified_complaints.csv" }); a.click();
+});
+
+// ---------------- review
+async function loadReview() {
+  const items = await api("/review-queue");
+  if (!categories.length) categories = await api("/categories");
+  if (!items.length) { $("#reviewOut").innerHTML = '<div class="empty">Queue is empty 🎉</div>'; return; }
+  $("#reviewOut").innerHTML = `<table><thead><tr><th>Complaint</th><th>Language</th><th>Model suggestions</th><th>Reason</th><th>Decision</th></tr></thead><tbody>${
+    items.map((x) => `<tr><td>${esc(x.original_text)}<br><span class="muted">${esc(x.id)}</span></td><td>${esc(x.detected_language.name)}</td>
+      <td>${x.suggested_categories.map((s) => `${esc(s.name)} ${(s.score * 100).toFixed(0)}%`).join("<br>")}</td>
+      <td class="muted">${esc(x.review_reasons.join("; "))}</td>
+      <td><select data-id="${x.id}">${categories.map((c) => `<option value="${c.id}" ${c.id === x.suggested_categories[0].id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+      <button class="btn" style="margin-top:6px" data-approve="${x.id}">Confirm & teach model</button></td></tr>`).join("")
+  }</tbody></table>`;
+}
+$("#reviewOut").addEventListener("click", async (e) => {
+  const id = e.target.dataset.approve; if (!id) return;
+  e.target.disabled = true; e.target.textContent = "Retraining…";
+  const cat = document.querySelector(`select[data-id="${id}"]`).value;
+  await api(`/complaints/${id}/review`, { method: "POST", body: JSON.stringify({ category_ids: [cat], reviewer: "dashboard", add_to_training: true }) });
+  loadReview(); refreshCounts();
+});
+
+// ---------------- analytics (single-series magnitude -> sorted horizontal bars, one hue, direct value labels)
+function bars(title, obj) {
+  const entries = Object.entries(obj).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...entries.map((e) => e[1]));
+  return `<div class="card"><h2>${esc(title)}</h2><div class="bars">${entries.map(([k, v]) =>
+    `<div class="bar-row" title="${esc(k)}: ${v}"><span>${esc(k)}</span><div class="bar-track"><div class="bar" style="width:${(v / max) * 100}%"></div></div><span class="val">${v}</span></div>`).join("") || '<div class="muted">No data yet</div>'}</div></div>`;
+}
+async function loadStats() {
+  const s = await api("/stats");
+  const auto = s.by_status.auto_classified || 0;
+  $("#tiles").innerHTML = [
+    ["Complaints processed", s.total_complaints],
+    ["Auto-classified", s.total_complaints ? `${((auto / s.total_complaints) * 100).toFixed(0)}%` : "-"],
+    ["Pending review", s.pending_review],
+    ["Avg. confidence", s.total_complaints ? `${(s.average_confidence * 100).toFixed(0)}%` : "-"],
+    ["Feedback examples learned", s.feedback_examples],
+  ].map(([k, v]) => `<div class="card tile"><div class="muted">${k}</div><div class="num">${v}</div></div>`).join("");
+  $("#charts").innerHTML = bars("By category", s.by_category) + bars("By language", s.by_language) + bars("By sentiment", s.by_sentiment) + bars("By priority", s.by_priority);
+}
+
+// ---------------- categories
+async function loadCategories() {
+  categories = await api("/categories");
+  $("#catList").innerHTML = `<table><thead><tr><th>Category</th><th>Team</th><th>SLA</th><th>Examples</th></tr></thead><tbody>${
+    categories.map((c) => `<tr><td><strong>${esc(c.name)}</strong><br><span class="muted">${esc(c.description)}</span><br><span class="muted">Sub-issues: ${esc(c.sub_issues.map((s) => s.name).join(", "))}</span></td><td>${esc(c.team)}</td><td>${c.sla_hours} h</td><td>${c.example_count}</td></tr>`).join("")
+  }</tbody></table>`;
+}
+$("#cSave").addEventListener("click", async () => {
+  const examples = $("#cEx").value.split("\n").map((s) => s.trim()).filter(Boolean);
+  $("#cMsg").textContent = "Retraining…";
+  try {
+    const r = await api("/categories", { method: "POST", body: JSON.stringify({ name: $("#cName").value, description: $("#cDesc").value, team: $("#cTeam").value || "General Support", examples }) });
+    $("#cMsg").textContent = `Saved. Retrained on ${r.retrained.training_examples} examples in ${r.retrained.seconds}s.`;
+    loadCategories();
+  } catch (e) { $("#cMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+});
+
+// ---------------- header
+async function refreshCounts() {
+  try {
+    const s = await api("/stats");
+    const el = $("#reviewCount"); el.hidden = !s.pending_review; el.textContent = s.pending_review;
+  } catch {}
+}
+(async () => {
+  try {
+    const m = await api("/model/info");
+    $("#badges").innerHTML = `<span class="badge">model: ${esc(m.embedding_model.split("/").pop())}</span><span class="badge">mode: ${esc(m.mode)}</span><span class="badge">LLM tier: ${m.llm_enabled ? esc(m.llm_model) : "off"}</span><span class="badge">${m.categories.length} categories · ${m.training_examples} exemplars</span>`;
+  } catch {}
+  refreshCounts();
+})();
+</script>
+</body>
+</html>

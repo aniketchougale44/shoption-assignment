@@ -1,0 +1,1055 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "systems": [
+    {
+      "name": "Keyword baseline",
+      "n": 132,
+      "top1_accuracy": 0.6818181818181818,
+      "macro_f1": 0.6879114115574056,
+      "coverage": 0.803030303030303,
+      "precision_when_auto": 0.8113207547169812,
+      "end_to_end_accuracy": 0.6515151515151515,
+      "errors_prevented_by_review": 22,
+      "multi_label_full_recall": 0.0,
+      "false_secondary_rate": 0.0,
+      "per_language": {
+        "English": {
+          "n": 48,
+          "top1_accuracy": 0.7083333333333334,
+          "review_rate": 0.16666666666666666
+        },
+        "Hindi": {
+          "n": 26,
+          "top1_accuracy": 0.6538461538461539,
+          "review_rate": 0.15384615384615385
+        },
+        "Hindi-English mix": {
+          "n": 16,
+          "top1_accuracy": 0.875,
+          "review_rate": 0.0625
+        },
+        "Marathi": {
+          "n": 22,
+          "top1_accuracy": 0.6363636363636364,
+          "review_rate": 0.22727272727272727
+        },
+        "Marathi-English mix": {
+          "n": 12,
+          "top1_accuracy": 0.9166666666666666,
+          "review_rate": 0.0
+        },
+        "Other Indian languages": {
+          "n": 8,
+          "top1_accuracy": 0.0,
+          "review_rate": 1.0
+        }
+      },
+      "per_class": {
+        "product_issue": {
+          "precision": 0.9166666666666666,
+          "recall": 0.5238095238095238,
+          "f1": 0.6666666666666667,
+          "support": 21
+        },
+        "delivery_issue": {
+          "precision": 0.5357142857142857,
+          "recall": 0.6818181818181818,
+          "f1": 0.6,
+          "support": 22
+        },
+        "installation_issue": {
+          "precision": 1.0,
+          "recall": 0.5263157894736842,
+          "f1": 0.6896551724137931,
+          "support": 19
+        },
+        "payment_issue": {
+          "precision": 0.9285714285714286,
+          "recall": 0.65,
+          "f1": 0.7647058823529412,
+          "support": 20
+        },
+        "service_issue": {
+          "precision": 0.9375,
+          "recall": 0.7894736842105263,
+          "f1": 0.8571428571428572,
+          "support": 19
+        },
+        "device_issue": {
+          "precision": 0.8181818181818182,
+          "recall": 0.8571428571428571,
+          "f1": 0.8372093023255814,
+          "support": 21
+        },
+        "other": {
+          "precision": 0.26666666666666666,
+          "recall": 0.8,
+          "f1": 0.4,
+          "support": 10
+        }
+      },
+      "confusion": {
+        "product_issue|product_issue": 11,
+        "delivery_issue|product_issue": 1,
+        "device_issue|device_issue": 18,
+        "payment_issue|payment_issue": 13,
+        "installation_issue|installation_issue": 10,
+        "product_issue|other": 8,
+        "product_issue|payment_issue": 1,
+        "product_issue|delivery_issue": 1,
+        "delivery_issue|delivery_issue": 15,
+        "delivery_issue|other": 5,
+        "delivery_issue|device_issue": 1,
+        "installation_issue|delivery_issue": 7,
+        "installation_issue|service_issue": 1,
+        "payment_issue|delivery_issue": 4,
+        "payment_issue|other": 3,
+        "service_issue|service_issue": 15,
+        "service_issue|delivery_issue": 1,
+        "service_issue|other": 2,
+        "service_issue|device_issue": 1,
+        "device_issue|other": 3,
+        "other|device_issue": 2,
+        "other|other": 8,
+        "installation_issue|other": 1
+      },
+      "avg_latency_ms": 0.908152272724251,
+      "threshold_sweep": [
+        {
+          "threshold": 0.0,
+          "coverage": 1.0,
+          "precision": 0.6818181818181818
+        },
+        {
+          "threshold": 0.3,
+          "coverage": 0.803030303030303,
+          "precision": 0.8113207547169812
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 0.696969696969697,
+          "precision": 0.8586956521739131
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 0.30303030303030304,
+          "precision": 0.95
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 0.26515151515151514,
+          "precision": 1.0
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 0.007575757575757576,
+          "precision": 1.0
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 0.0,
+          "precision": null
+        }
+      ],
+      "errors": [
+        {
+          "text": "मेरा प्रोडक्ट अभी तक डिलीवर नहीं हुआ।",
+          "lang": "hi",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "product_issue",
+          "confidence": 0.3333333333333333,
+          "review": false
+        },
+        {
+          "text": "The blender I bought last month makes a burning smell and stops after a minute.",
+          "lang": "en",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "Got the dinner set today, three plates were shattered inside the box.",
+          "lang": "en",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "Induction cooktop takes forever to heat, performance is terrible.",
+          "lang": "en",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "the iron box is not heating at all, its defectve",
+          "lang": "en",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "Fan making weird rattling noise since day one, want exchange.",
+          "lang": "en",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "प्रेशर कुकर की सीटी काम नहीं करती और ढक्कन से भाप निकलती है।",
+          "lang": "hi",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "एसी कमरे को बिल्कुल ठंडा नहीं कर पा रहा।",
+          "lang": "hi",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "payment_issue",
+          "confidence": 0.45454545454545453,
+          "review": false
+        },
+        {
+          "text": "कूलरमधून गार हवा येत नाही, काहीच उपयोग नाही.",
+          "lang": "mr",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "Sofa delivered with a torn cushion cover and broken leg",
+          "lang": "en",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.47368421052631576,
+          "review": false
+        },
+        {
+          "text": "Order still shows 'in transit' for 12 days now.",
+          "lang": "en",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "मैंने काला फोन कवर मंगवाया था, लाल रंग का भेज दिया।",
+          "lang": "hi",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "device_issue",
+          "confidence": 0.45454545454545453,
+          "review": false
+        },
+        {
+          "text": "मी मागवलेली वस्तू सोडून दुसरीच वस्तू आली.",
+          "lang": "mr",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "bhai mera order kab aayega, 10 din ho gaye",
+          "lang": "hi-en",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "It has been a week since delivery and the dishwasher is still not installed.",
+          "lang": "en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.391304347826087,
+          "review": false
+        },
+        {
+          "text": "pls schedule instalation for my water purifier, still waiting",
+          "lang": "en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "service_issue",
+          "confidence": 0.45454545454545453,
+          "review": false
+        },
+        {
+          "text": "वॉशिंग मशीन लगाने के लिए अब तक कोई टेक्नीशियन नहीं आया।",
+          "lang": "hi",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.4117647058823529,
+          "review": false
+        },
+        {
+          "text": "टीव्ही भिंतीवर लावायला अजून कोणी आलं नाही.",
+          "lang": "mr",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.5384615384615384,
+          "review": false
+        },
+        {
+          "text": "इन्स्टॉलेशनसाठी तीन वेळा वेळ दिली पण कोणीच आलं नाही.",
+          "lang": "mr",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.4117647058823529,
+          "review": false
+        },
+        {
+          "text": "chimney lagane wala abhi tak nahi aaya, 5 din ho gaye",
+          "lang": "hi-en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.5384615384615384,
+          "review": false
+        },
+        {
+          "text": "AC basvayla technician ajun aala nahi",
+          "lang": "mr-en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.4117647058823529,
+          "review": false
+        },
+        {
+          "text": "You charged me delivery fee though it said free delivery.",
+          "lang": "en",
+          "gold": [
+            "payment_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.391304347826087,
+          "review": false
+        },
+        {
+          "text": "refnd not recieved after return pickup, its been 3 weeks",
+          "lang": "en",
+          "gold": [
+            "payment_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "कैशबैक का वादा किया था, अभी तक खाते में नहीं आया।",
+          "lang": "hi",
+          "gold": [
+            "payment_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.4117647058823529,
+          "review": false
+        },
+        {
+          "text": "ऑर्डर रद्द केली तरी पैसे परत आले नाहीत.",
+          "lang": "mr",
+          "gold": [
+            "payment_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.3333333333333333,
+          "review": false
+        },
+        {
+          "text": "एकाच ऑर्डरसाठी कार्डवरून दोनदा पैसे गेले.",
+          "lang": "mr",
+          "gold": [
+            "payment_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.3333333333333333,
+          "review": false
+        },
+        {
+          "text": "Promised a callback within 24 hours, three days later still nothing.",
+          "lang": "en",
+          "gold": [
+            "service_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.45454545454545453,
+          "review": false
+        },
+        {
+          "text": "आपके एजेंट ने मुझसे बहुत रूखे तरीके से बात की।",
+          "lang": "hi",
+          "gold": [
+            "service_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "हेल्पलाइनवर कोणीच फोन उचलत नाही.",
+          "lang": "mr",
+          "gold": [
+            "service_issue"
+          ],
+          "pred": "device_issue",
+          "confidence": 0.45454545454545453,
+          "review": false
+        },
+        {
+          "text": "राउटर से इंटरनेट बार-बार कट जाता है।",
+          "lang": "hi",
+          "gold": [
+            "device_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "मोबाईलचा स्पीकर बंद पडला आहे.",
+          "lang": "mr",
+          "gold": [
+            "device_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "How do I update the email id linked to my account?",
+          "lang": "en",
+          "gold": [
+            "other"
+          ],
+          "pred": "device_issue",
+          "confidence": 0.3333333333333333,
+          "review": false
+        },
+        {
+          "text": "क्या मैं अपना रजिस्टर्ड मोबाइल नंबर बदल सकता हूँ?",
+          "lang": "hi",
+          "gold": [
+            "other"
+          ],
+          "pred": "device_issue",
+          "confidence": 0.45454545454545453,
+          "review": false
+        },
+        {
+          "text": "AC installation was delayed by a week and now the AC is not cooling.",
+          "lang": "en",
+          "gold": [
+            "installation_issue",
+            "product_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.3333333333333333,
+          "review": false
+        },
+        {
+          "text": "আমার অর্ডার এখনও ডেলিভারি হয়নি।",
+          "lang": "bn",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "টাকা কেটে নেওয়া হয়েছে কিন্তু অর্ডার কনফার্ম হয়নি।",
+          "lang": "bn",
+          "gold": [
+            "payment_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "என் போன் சார்ஜ் ஆகவில்லை.",
+          "lang": "ta",
+          "gold": [
+            "device_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "મારું રિફંડ હજુ સુધી મળ્યું નથી.",
+          "lang": "gu",
+          "gold": [
+            "payment_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "ఉత్పత్తి పాడైపోయి వచ్చింది.",
+          "lang": "te",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "ಇನ್ಸ್ಟಾಲೇಶನ್ ಇನ್ನೂ ಆಗಿಲ್ಲ.",
+          "lang": "kn",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "ਗਾਹਕ ਸੇਵਾ ਵਾਲੇ ਫ਼ੋਨ ਨਹੀਂ ਚੁੱਕਦੇ।",
+          "lang": "pa",
+          "gold": [
+            "service_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        },
+        {
+          "text": "എന്റെ ഓർഡർ ഇതുവരെ എത്തിയില്ല.",
+          "lang": "ml",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.0,
+          "review": true
+        }
+      ]
+    },
+    {
+      "name": "Semantic only (no lexical, no gloss)",
+      "n": 132,
+      "top1_accuracy": 0.9242424242424242,
+      "macro_f1": 0.9212385481549245,
+      "coverage": 0.8636363636363636,
+      "precision_when_auto": 0.9736842105263158,
+      "end_to_end_accuracy": 0.8409090909090909,
+      "errors_prevented_by_review": 7,
+      "multi_label_full_recall": 1.0,
+      "false_secondary_rate": 0.0,
+      "per_language": {
+        "English": {
+          "n": 48,
+          "top1_accuracy": 0.9166666666666666,
+          "review_rate": 0.08333333333333333
+        },
+        "Hindi": {
+          "n": 26,
+          "top1_accuracy": 0.9615384615384616,
+          "review_rate": 0.11538461538461539
+        },
+        "Hindi-English mix": {
+          "n": 16,
+          "top1_accuracy": 0.9375,
+          "review_rate": 0.1875
+        },
+        "Marathi": {
+          "n": 22,
+          "top1_accuracy": 0.8181818181818182,
+          "review_rate": 0.18181818181818182
+        },
+        "Marathi-English mix": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "review_rate": 0.16666666666666666
+        },
+        "Other Indian languages": {
+          "n": 8,
+          "top1_accuracy": 1.0,
+          "review_rate": 0.25
+        }
+      },
+      "per_class": {
+        "product_issue": {
+          "precision": 0.9047619047619048,
+          "recall": 0.95,
+          "f1": 0.9268292682926829,
+          "support": 20
+        },
+        "delivery_issue": {
+          "precision": 0.84,
+          "recall": 0.9130434782608695,
+          "f1": 0.8749999999999999,
+          "support": 23
+        },
+        "installation_issue": {
+          "precision": 1.0,
+          "recall": 0.8421052631578947,
+          "f1": 0.9142857142857143,
+          "support": 19
+        },
+        "payment_issue": {
+          "precision": 0.9047619047619048,
+          "recall": 0.95,
+          "f1": 0.9268292682926829,
+          "support": 20
+        },
+        "service_issue": {
+          "precision": 1.0,
+          "recall": 0.9473684210526315,
+          "f1": 0.972972972972973,
+          "support": 19
+        },
+        "device_issue": {
+          "precision": 1.0,
+          "recall": 0.9523809523809523,
+          "f1": 0.975609756097561,
+          "support": 21
+        },
+        "other": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1": 0.8571428571428572,
+          "support": 10
+        }
+      },
+      "confusion": {
+        "product_issue|product_issue": 19,
+        "delivery_issue|delivery_issue": 21,
+        "device_issue|device_issue": 20,
+        "payment_issue|payment_issue": 19,
+        "installation_issue|installation_issue": 16,
+        "product_issue|delivery_issue": 1,
+        "delivery_issue|other": 1,
+        "delivery_issue|product_issue": 1,
+        "installation_issue|delivery_issue": 1,
+        "installation_issue|product_issue": 1,
+        "installation_issue|payment_issue": 1,
+        "payment_issue|delivery_issue": 1,
+        "service_issue|service_issue": 18,
+        "service_issue|other": 1,
+        "device_issue|payment_issue": 1,
+        "other|other": 9,
+        "other|delivery_issue": 1
+      },
+      "avg_latency_ms": 313.77640227272724,
+      "threshold_sweep": [
+        {
+          "threshold": 0.0,
+          "coverage": 1.0,
+          "precision": 0.9242424242424242
+        },
+        {
+          "threshold": 0.3,
+          "coverage": 0.9848484848484849,
+          "precision": 0.9230769230769231
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 0.9393939393939394,
+          "precision": 0.9435483870967742
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 0.8939393939393939,
+          "precision": 0.9661016949152542
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 0.7954545454545454,
+          "precision": 0.9904761904761905
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 0.696969696969697,
+          "precision": 1.0
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 0.49242424242424243,
+          "precision": 1.0
+        }
+      ],
+      "errors": [
+        {
+          "text": "आलेल्या टेबलाचा काच फुटलेला होता.",
+          "lang": "mr",
+          "gold": [
+            "product_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.307,
+          "review": true
+        },
+        {
+          "text": "Parcel was handed to the security guard of another building.",
+          "lang": "en",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.438,
+          "review": true
+        },
+        {
+          "text": "मी मागवलेली वस्तू सोडून दुसरीच वस्तू आली.",
+          "lang": "mr",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "product_issue",
+          "confidence": 0.485,
+          "review": true
+        },
+        {
+          "text": "It has been a week since delivery and the dishwasher is still not installed.",
+          "lang": "en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.373,
+          "review": false
+        },
+        {
+          "text": "AC fitting done badly, water dripping inside the room from the indoor unit.",
+          "lang": "en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "product_issue",
+          "confidence": 0.678,
+          "review": false
+        },
+        {
+          "text": "chimney lagane wala abhi tak nahi aaya, 5 din ho gaye",
+          "lang": "hi-en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "payment_issue",
+          "confidence": 0.34,
+          "review": true
+        },
+        {
+          "text": "You charged me delivery fee though it said free delivery.",
+          "lang": "en",
+          "gold": [
+            "payment_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.569,
+          "review": false
+        },
+        {
+          "text": "तुमच्या प्रतिनिधीने माझ्याशी उद्धटपणे बोललं.",
+          "lang": "mr",
+          "gold": [
+            "service_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.523,
+          "review": true
+        },
+        {
+          "text": "टॅबलेट चार्जिंगला लावला तरी चार्ज होत नाही.",
+          "lang": "mr",
+          "gold": [
+            "device_issue"
+          ],
+          "pred": "payment_issue",
+          "confidence": 0.477,
+          "review": true
+        },
+        {
+          "text": "दिवाली सेल कब से शुरू हो रही है?",
+          "lang": "hi",
+          "gold": [
+            "other"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.508,
+          "review": true
+        }
+      ]
+    },
+    {
+      "name": "Full ensemble",
+      "n": 132,
+      "top1_accuracy": 0.9393939393939394,
+      "macro_f1": 0.9378327468099963,
+      "coverage": 0.8484848484848485,
+      "precision_when_auto": 0.9821428571428571,
+      "end_to_end_accuracy": 0.8333333333333334,
+      "errors_prevented_by_review": 6,
+      "multi_label_full_recall": 1.0,
+      "false_secondary_rate": 0.007936507936507936,
+      "per_language": {
+        "English": {
+          "n": 48,
+          "top1_accuracy": 0.9375,
+          "review_rate": 0.10416666666666667
+        },
+        "Hindi": {
+          "n": 26,
+          "top1_accuracy": 0.9615384615384616,
+          "review_rate": 0.15384615384615385
+        },
+        "Hindi-English mix": {
+          "n": 16,
+          "top1_accuracy": 0.9375,
+          "review_rate": 0.1875
+        },
+        "Marathi": {
+          "n": 22,
+          "top1_accuracy": 0.8636363636363636,
+          "review_rate": 0.18181818181818182
+        },
+        "Marathi-English mix": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "review_rate": 0.16666666666666666
+        },
+        "Other Indian languages": {
+          "n": 8,
+          "top1_accuracy": 1.0,
+          "review_rate": 0.25
+        }
+      },
+      "per_class": {
+        "product_issue": {
+          "precision": 0.9047619047619048,
+          "recall": 1.0,
+          "f1": 0.9500000000000001,
+          "support": 19
+        },
+        "delivery_issue": {
+          "precision": 0.8518518518518519,
+          "recall": 0.9583333333333334,
+          "f1": 0.9019607843137256,
+          "support": 24
+        },
+        "installation_issue": {
+          "precision": 1.0,
+          "recall": 0.8421052631578947,
+          "f1": 0.9142857142857143,
+          "support": 19
+        },
+        "payment_issue": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1": 0.9500000000000001,
+          "support": 20
+        },
+        "service_issue": {
+          "precision": 1.0,
+          "recall": 0.9473684210526315,
+          "f1": 0.972972972972973,
+          "support": 19
+        },
+        "device_issue": {
+          "precision": 1.0,
+          "recall": 0.9523809523809523,
+          "f1": 0.975609756097561,
+          "support": 21
+        },
+        "other": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        }
+      },
+      "confusion": {
+        "product_issue|product_issue": 19,
+        "delivery_issue|delivery_issue": 23,
+        "device_issue|device_issue": 20,
+        "payment_issue|payment_issue": 19,
+        "installation_issue|installation_issue": 16,
+        "delivery_issue|product_issue": 1,
+        "installation_issue|delivery_issue": 2,
+        "installation_issue|product_issue": 1,
+        "payment_issue|delivery_issue": 1,
+        "service_issue|service_issue": 18,
+        "service_issue|other": 1,
+        "device_issue|payment_issue": 1,
+        "other|other": 9,
+        "other|delivery_issue": 1
+      },
+      "avg_latency_ms": 25.22850909090404,
+      "threshold_sweep": [
+        {
+          "threshold": 0.0,
+          "coverage": 1.0,
+          "precision": 0.9393939393939394
+        },
+        {
+          "threshold": 0.3,
+          "coverage": 0.9848484848484849,
+          "precision": 0.9384615384615385
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 0.9545454545454546,
+          "precision": 0.9523809523809523
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 0.8787878787878788,
+          "precision": 0.9741379310344828
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 0.7651515151515151,
+          "precision": 1.0
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 0.6515151515151515,
+          "precision": 1.0
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 0.42424242424242425,
+          "precision": 1.0
+        }
+      ],
+      "errors": [
+        {
+          "text": "मी मागवलेली वस्तू सोडून दुसरीच वस्तू आली.",
+          "lang": "mr",
+          "gold": [
+            "delivery_issue"
+          ],
+          "pred": "product_issue",
+          "confidence": 0.485,
+          "review": true
+        },
+        {
+          "text": "It has been a week since delivery and the dishwasher is still not installed.",
+          "lang": "en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.376,
+          "review": false
+        },
+        {
+          "text": "AC fitting done badly, water dripping inside the room from the indoor unit.",
+          "lang": "en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "product_issue",
+          "confidence": 0.59,
+          "review": true
+        },
+        {
+          "text": "chimney lagane wala abhi tak nahi aaya, 5 din ho gaye",
+          "lang": "hi-en",
+          "gold": [
+            "installation_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.351,
+          "review": true
+        },
+        {
+          "text": "You charged me delivery fee though it said free delivery.",
+          "lang": "en",
+          "gold": [
+            "payment_issue"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.542,
+          "review": false
+        },
+        {
+          "text": "तुमच्या प्रतिनिधीने माझ्याशी उद्धटपणे बोललं.",
+          "lang": "mr",
+          "gold": [
+            "service_issue"
+          ],
+          "pred": "other",
+          "confidence": 0.459,
+          "review": true
+        },
+        {
+          "text": "टॅबलेट चार्जिंगला लावला तरी चार्ज होत नाही.",
+          "lang": "mr",
+          "gold": [
+            "device_issue"
+          ],
+          "pred": "payment_issue",
+          "confidence": 0.416,
+          "review": true
+        },
+        {
+          "text": "दिवाली सेल कब से शुरू हो रही है?",
+          "lang": "hi",
+          "gold": [
+            "other"
+          ],
+          "pred": "delivery_issue",
+          "confidence": 0.508,
+          "review": true
+        }
+      ]
+    }
+  ],
+  "language_id": {
+    "base_language_accuracy": 1.0,
+    "code_mix_flag_accuracy": 1.0,
+    "errors": []
+  }
+}
